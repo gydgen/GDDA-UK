@@ -338,7 +338,7 @@
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: $space-5;
-  align-items: start;
+  align-items: stretch;
 }
 
 .impact-story-card {
@@ -358,6 +358,7 @@
 .impact-story-card--light {
   background: rgba($color-navy, 0.03);
   border: 1px solid rgba($color-border-soft, 0.4);
+  justify-content: space-between;
 }
 
 .impact-story-card--gold {
@@ -452,8 +453,6 @@
   grid-template-columns: 1.4fr 1fr;
   gap: $space-8;
   align-items: center;
-  max-width: 72rem;
-  margin: 0 auto;
 }
 
 .impact-education__copy {
