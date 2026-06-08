@@ -35,11 +35,12 @@
   gap: $space-5;
   padding-top: calc(#{$navbar-height} + #{$space-10});
   padding-bottom: $space-16;
+  width:70%;
 }
 
 .sponsor-hero__title {
   margin: 0;
-  max-width: 40rem;
+  // max-width: 40rem;
   font-family: $font-classic;
   font-size: clamp(2.1rem, 4.6vw, $font-size-5xl);
   font-weight: $font-weight-extrabold;
@@ -49,7 +50,7 @@
 
 .sponsor-hero__subtitle {
   margin: 0;
-  max-width: 39rem;
+  // max-width: 39rem;
   font-family: $font-basic;
   font-size: $font-size-md;
   line-height: $line-height-relaxed;
@@ -313,6 +314,7 @@
     @include flex-column;
     align-items: center;
     text-align: center;
+    width: 100%;
   }
 }
 
