@@ -1,0 +1,89 @@
+<!-- ====================================================
+     TEAM HERO
+===================================================== -->
+<section class="team-hero" aria-labelledby="team-hero-heading">
+  <div class="team-hero__overlay" aria-hidden="true"></div>
+
+  <div class="team-hero__inner">
+    <span class="section-badge animate-fade-in-up anim-delay-1">Our People</span>
+
+    <h1 id="team-hero-heading" class="team-hero__title animate-fade-in-up anim-delay-2">
+      Meet the <span>Executive Team</span>
+    </h1>
+
+    <p class="team-hero__subtitle animate-fade-in-up anim-delay-3">
+      A dedicated council of Ghanaian doctors, dentists, and public health leaders driving
+      GDDA-UK&apos;s mission forward &mdash; across the UK and back home in Ghana.
+    </p>
+  </div>
+</section>
+
+<!-- ====================================================
+     TEAM DIRECTORY
+===================================================== -->
+<section class="team" aria-labelledby="team-directory-heading">
+  <div class="team__inner">
+
+    <div class="team__header">
+      <h2 class="team__heading" id="team-directory-heading">The Council</h2>
+      <p class="team__subheading">
+        Filter by role to explore the people behind our programmes.
+      </p>
+    </div>
+
+    <!-- ── Interactive filter bar ── -->
+    <div class="team__filters" role="tablist" aria-label="Filter team members by role">
+      @for (filter of filters; track filter.id) {
+        <button
+          type="button"
+          role="tab"
+          class="team__filter"
+          [class.team__filter--active]="activeFilter() === filter.id"
+          [attr.aria-selected]="activeFilter() === filter.id"
+          (click)="setFilter(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <!-- ── Member grid ── -->
+    <div class="team__grid" role="list">
+      @for (member of members(); track member.slug; let i = $index) {
+        <a
+          class="team-card animate-fade-in-up"
+          role="listitem"
+          [routerLink]="['/team', member.slug]"
+          [style.animation-delay]="(0.06 * (i + 1)) + 's'"
+          [attr.aria-label]="'Read full profile of ' + member.name"
+        >
+          <div class="team-card__image-wrap">
+            <img
+              [ngSrc]="member.image"
+              [alt]="member.imageAlt"
+              width="400"
+              height="480"
+              class="team-card__image"
+            />
+            <span class="team-card__specialty">{{ member.specialty }}</span>
+          </div>
+
+          <div class="team-card__body">
+            <p class="team-card__role">{{ member.role }}</p>
+            <h3 class="team-card__name">{{ member.name }}</h3>
+            @if (member.credentials) {
+              <p class="team-card__credentials">{{ member.credentials }}</p>
+            }
+            <p class="team-card__summary">{{ member.summary }}</p>
+
+            <span class="team-card__link">
+              View profile
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+
+  </div>
+</section>
