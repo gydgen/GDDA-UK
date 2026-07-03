@@ -20,6 +20,7 @@ export class Navbar {
 
   readonly navLinks = [
     { label: 'About', path: '/home' },
+    { label: 'Team', path: '/team' },
     { label: 'Event', path: '/event' },
     { label: 'Impact', path: '/impact' },
     { label: 'Get Involved', path: '/get-involved' },

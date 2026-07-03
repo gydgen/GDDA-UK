@@ -1,0 +1,104 @@
+@if (member(); as person) {
+  <article class="profile">
+    <div class="profile__inner">
+
+      <!-- ── Back link ── -->
+      <a routerLink="/team" class="profile__back">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        All team members
+      </a>
+
+      <div class="profile__grid">
+
+        <!-- ── Left: sticky identity card ── -->
+        <aside class="profile__aside">
+          <div class="profile__card">
+            <div class="profile__image-wrap">
+              <img
+                [ngSrc]="person.image"
+                [alt]="person.imageAlt"
+                width="480"
+                height="560"
+                priority
+                class="profile__image"
+              />
+            </div>
+
+            <div class="profile__card-body">
+              <span class="profile__specialty">{{ person.specialty }}</span>
+              <h1 class="profile__name">{{ person.name }}</h1>
+              @if (person.credentials) {
+                <p class="profile__credentials">{{ person.credentials }}</p>
+              }
+
+              <div class="profile__role">
+                <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+                <span>{{ person.role }}, GDDA-UK</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ── Right: biography ── -->
+        <div class="profile__content">
+          <span class="section-badge--gold">Biography</span>
+          <h2 class="profile__content-heading">About {{ person.name }}</h2>
+
+          <div class="profile__bio">
+            @for (paragraph of person.bio; track $index) {
+              <p class="profile__bio-text">{{ paragraph }}</p>
+            }
+          </div>
+
+          <div class="profile__cta">
+            <a routerLink="/contact" class="btn-secondary profile__cta-btn">Get in Touch</a>
+            <a routerLink="/get-involved" class="profile__cta-secondary">Join GDDA-UK</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Related members ── -->
+      @if (related().length) {
+        <section class="profile__related" aria-labelledby="related-heading">
+          <h2 class="profile__related-heading" id="related-heading">More of the team</h2>
+
+          <div class="profile__related-grid" role="list">
+            @for (other of related(); track other.slug) {
+              <a
+                class="profile__related-card"
+                role="listitem"
+                [routerLink]="['/team', other.slug]"
+                [attr.aria-label]="'Read full profile of ' + other.name"
+              >
+                <img
+                  [ngSrc]="other.image"
+                  [alt]="other.imageAlt"
+                  width="96"
+                  height="96"
+                  class="profile__related-avatar"
+                />
+                <div class="profile__related-info">
+                  <p class="profile__related-role">{{ other.role }}</p>
+                  <h3 class="profile__related-name">{{ other.name }}</h3>
+                  <p class="profile__related-specialty">{{ other.specialty }}</p>
+                </div>
+              </a>
+            }
+          </div>
+        </section>
+      }
+
+    </div>
+  </article>
+} @else {
+  <section class="profile-missing" aria-labelledby="missing-heading">
+    <div class="profile-missing__inner">
+      <h1 id="missing-heading" class="profile-missing__title">Profile not found</h1>
+      <p class="profile-missing__text">
+        We couldn&apos;t find the team member you were looking for.
+      </p>
+      <a routerLink="/team" class="btn-secondary">Back to the team</a>
+    </div>
+  </section>
+}

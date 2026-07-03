@@ -1,0 +1,345 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// ============================================================
+// PROFILE
+// ============================================================
+.profile {
+  background-color: $color-off-white;
+  padding-top: $navbar-height;
+}
+
+.profile__inner {
+  padding: $space-12 $space-12 $space-20;
+  display: flex;
+  flex-direction: column;
+  gap: $space-16;
+
+  @media (max-width: $bp-md) {
+    padding: $space-10 $space-6 $space-16;
+    gap: $space-12;
+  }
+
+  @media (max-width: $bp-sm) {
+    padding: $space-8 $space-4 $space-12;
+  }
+}
+
+.profile__back {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-family: $font-classic;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-navy;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+
+  .material-symbols-outlined {
+    font-size: $font-size-lg;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: $color-navy-light;
+
+    .material-symbols-outlined {
+      transform: translateX(-3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 2px;
+    border-radius: $border-radius-sm;
+  }
+}
+
+// ── Layout grid ──
+.profile__grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: $space-16;
+  align-items: start;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+    gap: $space-10;
+  }
+}
+
+// ── Identity card ──
+.profile__aside {
+  position: sticky;
+  top: calc(#{$navbar-height} + #{$space-6});
+
+  @media (max-width: $bp-lg) {
+    position: static;
+  }
+}
+
+.profile__card {
+  background: $color-white;
+  border-radius: $border-radius-xl;
+  overflow: hidden;
+  box-shadow:
+    0 16px 40px rgba($color-shadow-dark, 0.08),
+    0 6px 12px rgba($color-shadow-dark, 0.04);
+}
+
+.profile__image-wrap {
+  position: relative;
+  aspect-ratio: 6 / 7;
+  background: $color-light-grey;
+}
+
+.profile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.profile__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-6;
+}
+
+.profile__specialty {
+  align-self: flex-start;
+  font-family: $font-basic;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-gold-dark;
+  background: rgba($color-peach-light, 0.55);
+  padding: $space-1 $space-3;
+  border-radius: $border-radius-full;
+}
+
+.profile__name {
+  font-family: $font-classic;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-extrabold;
+  color: $color-text-navy;
+  line-height: $line-height-snug;
+  margin: $space-2 0 0;
+}
+
+.profile__credentials {
+  font-family: $font-basic;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.profile__role {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-top: $space-3;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border;
+  font-family: $font-classic;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-navy;
+
+  .material-symbols-outlined {
+    font-size: $font-size-lg;
+    color: $color-gold-light;
+  }
+}
+
+// ── Biography ──
+.profile__content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.section-badge--gold {
+  font-family: $font-basic;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-text-gold;
+}
+
+.profile__content-heading {
+  font-family: $font-classic;
+  font-weight: $font-weight-extrabold;
+  font-size: clamp(1.75rem, 4vw, $font-size-3xl);
+  color: $color-text-navy;
+  line-height: $line-height-tight;
+  margin: 0;
+}
+
+.profile__bio {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  margin-top: $space-2;
+}
+
+.profile__bio-text {
+  font-family: $font-basic;
+  font-size: $font-size-md;
+  line-height: $line-height-relaxed;
+  color: $color-text-dark;
+  margin: 0;
+}
+
+.profile__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4;
+  margin-top: $space-6;
+}
+
+.profile__cta-secondary {
+  @include btn-outline;
+  border-color: $color-text-navy;
+  color: $color-text-navy;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-text-navy;
+    color: $color-white;
+  }
+}
+
+// ============================================================
+// RELATED MEMBERS
+// ============================================================
+.profile__related {
+  border-top: 1px solid $color-border;
+  padding-top: $space-12;
+}
+
+.profile__related-heading {
+  font-family: $font-classic;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-2xl;
+  color: $color-text-navy;
+  margin: 0 0 $space-8;
+  text-align: center;
+}
+
+.profile__related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-6;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+    gap: $space-4;
+  }
+}
+
+.profile__related-card {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4;
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  box-shadow: 0 6px 18px rgba($color-shadow-dark, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba($color-gold-light, 0.5);
+    box-shadow: 0 16px 34px rgba($color-shadow-dark, 0.1);
+    outline: none;
+  }
+}
+
+.profile__related-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: $border-radius-md;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+}
+
+.profile__related-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.profile__related-role {
+  font-family: $font-basic;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-gold-dark;
+  margin: 0;
+}
+
+.profile__related-name {
+  font-family: $font-classic;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-text-navy;
+  line-height: $line-height-snug;
+  margin: 0;
+}
+
+.profile__related-specialty {
+  font-family: $font-basic;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+// ============================================================
+// MISSING PROFILE
+// ============================================================
+.profile-missing {
+  background-color: $color-off-white;
+  padding-top: $navbar-height;
+}
+
+.profile-missing__inner {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-4;
+  text-align: center;
+  padding: $space-16 $space-6;
+}
+
+.profile-missing__title {
+  font-family: $font-classic;
+  font-weight: $font-weight-extrabold;
+  font-size: $font-size-3xl;
+  color: $color-text-navy;
+  margin: 0;
+}
+
+.profile-missing__text {
+  font-family: $font-basic;
+  font-size: $font-size-md;
+  color: $color-text-dark;
+  margin: 0 0 $space-4;
+}

@@ -31,6 +31,15 @@ export const routes: Routes = [
         loadComponent: () => import('./landing-page/features/event/event').then((m) => m.Event),
       },
       {
+        path: 'team',
+        loadComponent: () => import('./landing-page/features/team/team').then((m) => m.Team),
+      },
+      {
+        path: 'team/:slug',
+        loadComponent: () =>
+          import('./landing-page/features/team/team-detail').then((m) => m.TeamDetail),
+      },
+      {
         path: 'contact',
         loadComponent: () => import('./landing-page/features/contact/contact').then((m) => m.Contact),
       }

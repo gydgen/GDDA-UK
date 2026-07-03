@@ -1,0 +1,323 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// ============================================================
+// ENTRANCE ANIMATIONS
+// ============================================================
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.anim-delay-1 { animation-delay: 0.10s; }
+.anim-delay-2 { animation-delay: 0.25s; }
+.anim-delay-3 { animation-delay: 0.42s; }
+
+// ============================================================
+// HERO
+// ============================================================
+.team-hero {
+  position: relative;
+  background:
+    linear-gradient(
+      105deg,
+      rgba($color-navy-dark, 0.96) 0%,
+      rgba($color-navy, 0.82) 100%
+    );
+  overflow: hidden;
+}
+
+.team-hero__overlay {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background-color: rgba($color-gold, 0.14);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.team-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  padding: calc(#{$navbar-height} + #{$space-16}) $space-6 $space-20;
+
+  @media (max-width: $bp-md) {
+    padding: calc(#{$navbar-height} + #{$space-12}) $space-4 $space-16;
+  }
+}
+
+.team-hero__title {
+  font-family: $font-classic;
+  font-size: clamp(2.25rem, 5vw, $font-size-4xl);
+  font-weight: $font-weight-extrabold;
+  color: $color-white;
+  line-height: $line-height-tight;
+  margin: $space-4 0 $space-5;
+
+  span {
+    color: $color-gold;
+  }
+}
+
+.team-hero__subtitle {
+  font-family: $font-basic;
+  font-size: $font-size-md;
+  line-height: $line-height-relaxed;
+  color: rgba($color-white, 0.82);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+// ============================================================
+// DIRECTORY
+// ============================================================
+.team {
+  background-color: $color-off-white;
+}
+
+.team__inner {
+  padding: $space-20 $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+
+  @media (max-width: $bp-md) {
+    padding: $space-16 $space-6;
+    gap: $space-8;
+  }
+
+  @media (max-width: $bp-sm) {
+    padding: $space-12 $space-4;
+  }
+}
+
+.team__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.team__heading {
+  font-family: $font-classic;
+  font-weight: $font-weight-extrabold;
+  font-size: clamp(2rem, 4vw, $font-size-3xl);
+  color: $color-text-navy;
+  line-height: $line-height-tight;
+  margin: 0;
+}
+
+.team__subheading {
+  font-family: $font-basic;
+  font-size: $font-size-md;
+  color: $color-text-dark;
+  margin: 0;
+}
+
+// ── Filter bar ──
+.team__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-3;
+}
+
+.team__filter {
+  font-family: $font-classic;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  color: $color-text-navy;
+  background: $color-white;
+  border: 1.5px solid $color-border;
+  border-radius: $border-radius-full;
+  padding: $space-2 $space-5;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: $color-gold-light;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 2px;
+  }
+
+  &--active {
+    background: $color-text-navy;
+    border-color: $color-text-navy;
+    color: $color-white;
+    box-shadow: 0 8px 20px rgba($color-navy, 0.24);
+  }
+}
+
+// ── Grid ──
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-8;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-6;
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+    gap: $space-5;
+  }
+}
+
+// ============================================================
+// MEMBER CARD
+// ============================================================
+.team-card {
+  display: flex;
+  flex-direction: column;
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  box-shadow:
+    0 10px 30px rgba($color-shadow-dark, 0.04),
+    0 4px 8px rgba($color-shadow-dark, 0.02);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-8px);
+    border-color: rgba($color-gold-light, 0.5);
+    box-shadow:
+      0 24px 50px rgba($color-shadow-dark, 0.12),
+      0 10px 20px rgba($color-shadow-dark, 0.07);
+    outline: none;
+
+    .team-card__image {
+      transform: scale(1.05);
+    }
+
+    .team-card__link .material-symbols-outlined {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.team-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: $color-light-grey;
+  aspect-ratio: 5 / 6;
+}
+
+.team-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.team-card__specialty {
+  position: absolute;
+  bottom: $space-3;
+  left: $space-3;
+  font-family: $font-basic;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-text-navy;
+  background: rgba($color-white, 0.92);
+  backdrop-filter: blur(6px);
+  padding: $space-1 $space-3;
+  border-radius: $border-radius-full;
+}
+
+.team-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-6;
+  flex: 1;
+}
+
+.team-card__role {
+  font-family: $font-basic;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-gold-dark;
+  margin: 0;
+}
+
+.team-card__name {
+  font-family: $font-classic;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-navy;
+  line-height: $line-height-snug;
+  margin: 0;
+}
+
+.team-card__credentials {
+  font-family: $font-basic;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.team-card__summary {
+  font-family: $font-basic;
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  color: $color-text-dark;
+  margin: $space-1 0 0;
+}
+
+.team-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  margin-top: auto;
+  padding-top: $space-4;
+  font-family: $font-classic;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-navy-light;
+
+  .material-symbols-outlined {
+    font-size: $font-size-lg;
+    transition: transform 0.25s ease;
+  }
+}
