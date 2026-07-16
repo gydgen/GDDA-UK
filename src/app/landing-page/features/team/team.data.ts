@@ -53,6 +53,23 @@ export const executives: readonly Executive[] = [
     ],
   },
   {
+    slug: 'kofi-mensah',
+    name: 'Dr. Kofi Mensah',
+    role: 'Secretary',
+    specialty: 'Anaesthetics & Pain Medicine',
+    group: 'leadership',
+    image: '/assets/images/team/mensah.jpg',
+    imageAlt: 'Portrait of Dr. Kofi Mensah',
+    summary:
+      'Anaesthetist and Ghana\u2019s first Regional and Interventional Pain Specialist, serving as GDDA-UK Secretary.',
+    bio: [
+      'Dr. Kofi Mensah is the current Secretary of the Ghanaian Doctors and Dentists Association-UK (GDDA). He works as an Anaesthetist at Milton Keynes University Hospital.',
+      'He is a Fellow of the Ghana College of Physicians and Surgeons as well as a Fellow of the Royal College of Anaesthetists (UK). Dr. Mensah holds the distinction of being the first Regional and Interventional Pain Specialist trained by the Ghana College of Physicians and Surgeons.',
+      'He is deeply passionate about teaching, training, and mentoring the next generation of healthcare professionals.',
+      'Dr. Mensah is married to Dr. Marie-Stella Essilfie, a General Practitioner, and they are proud parents of three children.',
+    ],
+  },
+  {
     slug: 'mark-kusah-nyanzu',
     name: 'Dr. Mark Kusah Nyanzu',
     role: 'Education Committee Lead',
